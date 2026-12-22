@@ -14,7 +14,8 @@ val crateDir: File = rootDir.parentFile
 val cargoWorkspaceDir: File = crateDir.parentFile.parentFile
 val rustAbis: List<String> =
     providers.gradleProperty("capcraft.abis").getOrElse("arm64-v8a").split(',').map { it.trim() }.filter { it.isNotEmpty() }
-val minApi = 24
+// AAudio (the engine's audio path) exists from Android 8.0 (API 26); FFmpeg is built for it too.
+val minApi = 26
 
 // The app's version: gradle.properties' capcraft.version and capcraft.versionCode, as they are.
 val appVersion: String = providers.gradleProperty("capcraft.version").get()
